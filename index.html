@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SochTrace AI | Intelligent Thought Evolution Platform</title>
+    <meta name="description" content="SochTrace AI — Analyze, compare, and trace the evolution of your thoughts across personal, historical, and collective dimensions.">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <nav class="sidebar glass-panel">
+            <div class="logo-container">
+                <i class="fa-solid fa-brain nav-icon" style="color: var(--primary)"></i>
+                <h1 class="logo-text text-gradient">SochTrace AI</h1>
+            </div>
+
+            <div class="nav-links">
+                <div class="nav-item active" data-tab="analysis">
+                    <i class="fa-solid fa-dna nav-icon"></i>
+                    <span>Core Analysis</span>
+                    <i class="fa-solid fa-chevron-right chevron"></i>
+                </div>
+                <div class="nav-item" data-tab="assistant">
+                    <i class="fa-regular fa-message nav-icon"></i>
+                    <span>Thought Assistant</span>
+                    <i class="fa-solid fa-chevron-right chevron"></i>
+                </div>
+                <div class="nav-item" data-tab="debate">
+                    <i class="fa-solid fa-scale-balanced nav-icon"></i>
+                    <span>Debate Mode</span>
+                    <i class="fa-solid fa-chevron-right chevron"></i>
+                </div>
+                <div class="nav-item" data-tab="temporal">
+                    <i class="fa-solid fa-clock-rotate-left nav-icon"></i>
+                    <span>Temporal Track</span>
+                    <i class="fa-solid fa-chevron-right chevron"></i>
+                </div>
+                <div class="nav-item" data-tab="network">
+                    <i class="fa-solid fa-network-wired nav-icon"></i>
+                    <span>Belief Network</span>
+                    <i class="fa-solid fa-chevron-right chevron"></i>
+                </div>
+                <div class="nav-item" data-tab="journal">
+                    <i class="fa-solid fa-book nav-icon"></i>
+                    <span>Thought Journal</span>
+                    <i class="fa-solid fa-chevron-right chevron"></i>
+                </div>
+                <div class="nav-item" data-tab="gamification">
+                    <i class="fa-solid fa-trophy nav-icon"></i>
+                    <span>My Wisdom</span>
+                    <i class="fa-solid fa-chevron-right chevron"></i>
+                </div>
+            </div>
+
+            <div class="stats-panel glass-panel">
+                <div class="stats-header">
+                    <p class="stats-label">Wisdom Score</p>
+                    <span class="level-badge" id="levelBadge">Lv. 7</span>
+                </div>
+                <div class="stats-score text-gradient" id="wisdomScore">8,420</div>
+                <div class="xp-bar-container">
+                    <div class="xp-bar" id="xpBar" style="width: 65%"></div>
+                </div>
+                <div class="stats-flex mt-2">
+                    <span id="streakCount">🔥 14 Streak</span>
+                    <span id="shiftCount">✨ 3 Shifts</span>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            
+            <!-- ═══════ ANALYSIS VIEW ═══════ -->
+            <div class="tab-pane active" id="view-analysis">
+                <header class="header glass-panel">
+                    <div>
+                        <h2 class="view-title">Core Analysis Engine</h2>
+                        <p class="view-subtitle">Semantic comparison & meaning shift detection.</p>
+                    </div>
+                    <div class="dna-container">
+                        <div class="dna-strand"></div>
+                    </div>
+                </header>
+
+                <div class="grid-layout">
+                    <!-- Input Section -->
+                    <div class="glass-panel p-6 flex-col gap-4 relative">
+                        <h3 class="section-title">
+                            <i class="fa-solid fa-clock-rotate-left" style="color: var(--muted)"></i> 
+                            Tracing Evolution
+                        </h3>
+                        
+                        <div class="input-group">
+                            <label>Past Thought</label>
+                            <textarea id="oldThought" class="glass-input">I must never show weakness; success requires absolute certainty and rigid discipline.</textarea>
+                        </div>
+
+                        <div class="merge-icon-wrapper">
+                            <div class="merge-icon">
+                                <i class="fa-solid fa-code-merge" style="color: var(--secondary)"></i>
+                            </div>
+                        </div>
+
+                        <div class="input-group mt-2">
+                            <label>Present Thought</label>
+                            <textarea id="newThought" class="glass-input">True strength involves vulnerability. Embracing uncertainty allows for adaptability and deeper connections.</textarea>
+                        </div>
+
+                        <button id="analyzeBtn" class="btn-primary mt-auto">
+                            <i class="fa-solid fa-brain"></i> 
+                            <span>Analyze Evolution</span>
+                        </button>
+                    </div>
+
+                    <!-- Results Section -->
+                    <div class="glass-panel p-6 scrollable">
+                        <div id="emptyState" class="empty-state">
+                            <i class="fa-solid fa-network-wired empty-icon"></i>
+                            <p>Enter your thoughts and trace how your meaning has shifted across time.</p>
+                        </div>
+                        
+                        <div id="resultsState" class="results-state hidden">
+                            <div class="shift-card">
+                                <h4>Primary Meaning Shift</h4>
+                                <p id="resMeaningShift"></p>
+                            </div>
+
+                            <!-- Evolution Metrics Row -->
+                            <div class="metrics-row" id="resMetricsRow">
+                                <div class="mini-metric">
+                                    <span class="mini-metric-value" id="metricEvolution">—</span>
+                                    <span class="mini-metric-label">Evolution Score</span>
+                                </div>
+                                <div class="mini-metric">
+                                    <span class="mini-metric-value" id="metricTone">—</span>
+                                    <span class="mini-metric-label">Emotional Tone</span>
+                                </div>
+                                <div class="mini-metric">
+                                    <span class="mini-metric-value" id="metricShift">—</span>
+                                    <span class="mini-metric-label">Complexity Shift</span>
+                                </div>
+                            </div>
+
+                            <div class="metrics-grid">
+                                <div class="metric-card">
+                                    <div class="metric-title">
+                                        <i class="fa-solid fa-arrow-trend-up" style="color: var(--secondary)"></i>
+                                        <h5>New Dimensions</h5>
+                                    </div>
+                                    <ul id="resNewDimensions"></ul>
+                                </div>
+                                <div class="metric-card">
+                                    <div class="metric-title">
+                                        <i class="fa-solid fa-ghost" style="color: var(--muted)"></i>
+                                        <h5>Lost Nuances</h5>
+                                    </div>
+                                    <ul id="resLostNuances"></ul>
+                                </div>
+                                <div class="metric-card">
+                                    <div class="metric-title">
+                                        <i class="fa-solid fa-triangle-exclamation" style="color: var(--tertiary)"></i>
+                                        <h5>Contradictions</h5>
+                                    </div>
+                                    <ul id="resContradictions"></ul>
+                                </div>
+                                <div class="metric-card">
+                                    <div class="metric-title">
+                                        <i class="fa-solid fa-scale-balanced" style="color: var(--primary)"></i>
+                                        <h5>Cognitive Biases</h5>
+                                    </div>
+                                    <ul id="resBiases"></ul>
+                                </div>
+                            </div>
+
+                            <div class="timeline-container mt-4">
+                                <h4>Semantic Drift Timeline</h4>
+                                <div class="timeline" id="resTimeline"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ═══════ THOUGHT ASSISTANT VIEW ═══════ -->
+            <div class="tab-pane" id="view-assistant">
+                <header class="header glass-panel">
+                    <div>
+                        <h2 class="view-title">AI Thought Assistant</h2>
+                        <p class="view-subtitle">Socratic guide, bias detector & devil's advocate.</p>
+                    </div>
+                    <div class="header-badge">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+                    </div>
+                </header>
+
+                <div class="grid-layout">
+                    <div class="glass-panel p-6 flex-col gap-4">
+                        <h3 class="section-title">
+                            <i class="fa-regular fa-lightbulb" style="color: var(--accent)"></i> 
+                            Explore a Thought
+                        </h3>
+                        <div class="input-group">
+                            <label>Enter a thought to examine</label>
+                            <textarea id="socraticInput" class="glass-input tall">True strength involves vulnerability. Embracing uncertainty allows for adaptability and deeper connections.</textarea>
+                        </div>
+                        <button id="socraticBtn" class="btn-primary mt-auto">
+                            <i class="fa-solid fa-comments"></i>
+                            <span>Ask Socrates</span>
+                        </button>
+                    </div>
+
+                    <div class="glass-panel p-6 scrollable">
+                        <div id="socraticEmpty" class="empty-state">
+                            <i class="fa-solid fa-comments empty-icon"></i>
+                            <p>Enter a thought and let the Socratic engine challenge, question, and synthesize your thinking.</p>
+                        </div>
+                        <div id="socraticResults" class="results-state hidden">
+                            <div class="shift-card accent-card">
+                                <h4><i class="fa-solid fa-wand-magic-sparkles"></i> Synthesis</h4>
+                                <p id="resSynthesis"></p>
+                            </div>
+                            <div class="metric-card full-width">
+                                <div class="metric-title">
+                                    <i class="fa-solid fa-question-circle" style="color: var(--secondary)"></i>
+                                    <h5>Socratic Questions</h5>
+                                </div>
+                                <ol id="resQuestions" class="numbered-list"></ol>
+                            </div>
+                            <div class="metric-card full-width devil-card">
+                                <div class="metric-title">
+                                    <i class="fa-solid fa-fire" style="color: var(--tertiary)"></i>
+                                    <h5>Devil's Advocate</h5>
+                                </div>
+                                <p id="resDevil" class="devil-text"></p>
+                            </div>
+                            <div class="metric-card full-width">
+                                <div class="metric-title">
+                                    <i class="fa-solid fa-eye" style="color: var(--primary)"></i>
+                                    <h5>Alternative Perspectives</h5>
+                                </div>
+                                <ul id="resPerspectives"></ul>
+                            </div>
+                            <div class="metric-card full-width probe-card">
+                                <div class="metric-title">
+                                    <i class="fa-solid fa-magnifying-glass" style="color: var(--accent)"></i>
+                                    <h5>Deeper Probe</h5>
+                                </div>
+                                <p id="resProbe" class="probe-text"></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ═══════ DEBATE MODE VIEW ═══════ -->
+            <div class="tab-pane" id="view-debate">
+                <header class="header glass-panel">
+                    <div>
+                        <h2 class="view-title">Debate Mode</h2>
+                        <p class="view-subtitle">Structured argumentation & verdict engine.</p>
+                    </div>
+                    <div class="header-badge tertiary">
+                        <i class="fa-solid fa-gavel"></i>
+                    </div>
+                </header>
+
+                <div class="grid-layout">
+                    <div class="glass-panel p-6 flex-col gap-4">
+                        <h3 class="section-title">
+                            <i class="fa-solid fa-scale-balanced" style="color: var(--tertiary)"></i> 
+                            State Your Position
+                        </h3>
+                        <div class="input-group">
+                            <label>Enter a thought to debate</label>
+                            <textarea id="debateInput" class="glass-input tall">True strength involves vulnerability. Embracing uncertainty allows for adaptability and deeper connections.</textarea>
+                        </div>
+                        <button id="debateBtn" class="btn-primary btn-tertiary mt-auto">
+                            <i class="fa-solid fa-gavel"></i>
+                            <span>Start Debate</span>
+                        </button>
+                    </div>
+
+                    <div class="glass-panel p-6 scrollable">
+                        <div id="debateEmpty" class="empty-state">
+                            <i class="fa-solid fa-scale-balanced empty-icon"></i>
+                            <p>Enter a thought; both sides will be argued rigorously.</p>
+                        </div>
+                        <div id="debateResults" class="results-state hidden">
+                            <div class="debate-columns">
+                                <div class="debate-col for-col">
+                                    <h4><i class="fa-solid fa-check-circle"></i> Arguments For</h4>
+                                    <ul id="debateFor"></ul>
+                                </div>
+                                <div class="debate-col against-col">
+                                    <h4><i class="fa-solid fa-xmark-circle"></i> Arguments Against</h4>
+                                    <ul id="debateAgainst"></ul>
+                                </div>
+                            </div>
+                            <div class="shift-card">
+                                <h4><i class="fa-solid fa-magnifying-glass-chart"></i> Neutral Analysis</h4>
+                                <p id="debateNeutral"></p>
+                            </div>
+                            <div class="verdict-card">
+                                <h4><i class="fa-solid fa-gavel"></i> Verdict</h4>
+                                <p id="debateVerdict"></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ═══════ TEMPORAL VIEW ═══════ -->
+            <div class="tab-pane" id="view-temporal">
+                <header class="header glass-panel">
+                    <div>
+                        <h2 class="view-title">Temporal Track</h2>
+                        <p class="view-subtitle">Time-capsule memory matching & predictive trajectory.</p>
+                    </div>
+                    <div class="header-badge secondary">
+                        <i class="fa-solid fa-hourglass-half"></i>
+                    </div>
+                </header>
+
+                <div class="grid-layout">
+                    <div class="glass-panel p-6 flex-col gap-4">
+                        <h3 class="section-title">
+                            <i class="fa-solid fa-clock-rotate-left" style="color: var(--secondary)"></i> 
+                            Project Your Thought
+                        </h3>
+                        <div class="input-group">
+                            <label>Enter a thought to project through time</label>
+                            <textarea id="temporalInput" class="glass-input tall">True strength involves vulnerability. Embracing uncertainty allows for adaptability and deeper connections.</textarea>
+                        </div>
+                        <button id="temporalBtn" class="btn-primary btn-secondary mt-auto">
+                            <i class="fa-solid fa-hourglass-half"></i>
+                            <span>Project Future</span>
+                        </button>
+                    </div>
+
+                    <div class="glass-panel p-6 scrollable">
+                        <div id="temporalEmpty" class="empty-state">
+                            <i class="fa-solid fa-clock-rotate-left empty-icon"></i>
+                            <p>Enter a thought to see its predicted evolution, generational analysis, and historical parallels.</p>
+                        </div>
+                        <div id="temporalResults" class="results-state hidden">
+                            <div class="shift-card secondary-card">
+                                <h4><i class="fa-solid fa-crystal-ball"></i> Predicted Evolution</h4>
+                                <p id="temporalPrediction"></p>
+                                <div class="confidence-bar-container mt-2">
+                                    <span class="confidence-label">Confidence</span>
+                                    <div class="confidence-bar">
+                                        <div class="confidence-fill" id="confidenceFill"></div>
+                                    </div>
+                                    <span class="confidence-value" id="confidenceValue">—%</span>
+                                </div>
+                            </div>
+
+                            <div class="metric-card full-width">
+                                <div class="metric-title">
+                                    <i class="fa-solid fa-road" style="color: var(--secondary)"></i>
+                                    <h5>Evolutionary Milestones</h5>
+                                </div>
+                                <div class="milestone-timeline" id="milestoneTimeline"></div>
+                            </div>
+
+                            <div class="metric-card full-width">
+                                <div class="metric-title">
+                                    <i class="fa-solid fa-users" style="color: var(--accent)"></i>
+                                    <h5>Generational Perspectives</h5>
+                                </div>
+                                <div id="genComparison" class="gen-grid"></div>
+                            </div>
+
+                            <div class="metric-card full-width">
+                                <div class="metric-title">
+                                    <i class="fa-solid fa-landmark" style="color: var(--primary)"></i>
+                                    <h5>Historical Parallels</h5>
+                                </div>
+                                <div id="historicalParallels" class="historical-list"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ═══════ BELIEF NETWORK VIEW ═══════ -->
+            <div class="tab-pane" id="view-network">
+                <header class="header glass-panel">
+                    <div>
+                        <h2 class="view-title">Belief Network</h2>
+                        <p class="view-subtitle">Constellation maps & conviction heat zones.</p>
+                    </div>
+                    <div class="header-badge">
+                        <i class="fa-solid fa-diagram-project"></i>
+                    </div>
+                </header>
+
+                <div class="grid-layout">
+                    <div class="glass-panel p-6 flex-col gap-4">
+                        <h3 class="section-title">
+                            <i class="fa-solid fa-network-wired" style="color: var(--primary)"></i> 
+                            Map Your Beliefs
+                        </h3>
+                        <div class="input-group">
+                            <label>Enter a thought to map its belief network</label>
+                            <textarea id="networkInput" class="glass-input tall">True strength involves vulnerability. Embracing uncertainty allows for adaptability and deeper connections.</textarea>
+                        </div>
+                        <button id="networkBtn" class="btn-primary mt-auto">
+                            <i class="fa-solid fa-diagram-project"></i>
+                            <span>Map Network</span>
+                        </button>
+                    </div>
+
+                    <div class="glass-panel p-6 scrollable">
+                        <div id="networkEmpty" class="empty-state">
+                            <i class="fa-solid fa-network-wired empty-icon"></i>
+                            <p>Enter a thought to visualize its belief network, conviction heat zones, and conflict areas.</p>
+                        </div>
+                        <div id="networkResults" class="results-state hidden">
+                            <div class="coherence-header">
+                                <span class="coherence-label">Belief Coherence</span>
+                                <div class="coherence-ring" id="coherenceRing">
+                                    <span id="coherenceScore">—</span>
+                                </div>
+                            </div>
+
+                            <div class="metric-card full-width">
+                                <div class="metric-title">
+                                    <i class="fa-solid fa-fire" style="color: var(--tertiary)"></i>
+                                    <h5>Conviction Heat Map</h5>
+                                </div>
+                                <div id="heatMap" class="heat-map-grid"></div>
+                            </div>
+
+                            <div class="metric-card full-width">
+                                <div class="metric-title">
+                                    <i class="fa-solid fa-circle-nodes" style="color: var(--secondary)"></i>
+                                    <h5>Core Beliefs Detected</h5>
+                                </div>
+                                <div id="coreBeliefs" class="beliefs-list"></div>
+                            </div>
+
+                            <div class="metric-card full-width">
+                                <div class="metric-title">
+                                    <i class="fa-solid fa-bolt" style="color: var(--tertiary)"></i>
+                                    <h5>Conflict Zones</h5>
+                                </div>
+                                <ul id="conflictZones"></ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ═══════ JOURNAL VIEW ═══════ -->
+            <div class="tab-pane" id="view-journal">
+                <header class="header glass-panel">
+                    <div>
+                        <h2 class="view-title">Thought Journal</h2>
+                        <p class="view-subtitle">Capture, catalog, and reflect on your thoughts.</p>
+                    </div>
+                    <div class="header-badge secondary">
+                        <i class="fa-solid fa-feather-pointed"></i>
+                    </div>
+                </header>
+
+                <div class="grid-layout">
+                    <div class="glass-panel p-6 flex-col gap-4">
+                        <h3 class="section-title">
+                            <i class="fa-solid fa-pen-nib" style="color: var(--secondary)"></i> 
+                            New Entry
+                        </h3>
+                        <div class="input-group">
+                            <label>Your thought</label>
+                            <textarea id="journalInput" class="glass-input tall" placeholder="What's on your mind?"></textarea>
+                        </div>
+                        <div class="journal-meta-row">
+                            <div class="input-group small">
+                                <label>Category</label>
+                                <select id="journalCategory" class="glass-select">
+                                    <option value="General">General</option>
+                                    <option value="Philosophy">Philosophy</option>
+                                    <option value="Personal">Personal</option>
+                                    <option value="Career">Career</option>
+                                    <option value="Relationships">Relationships</option>
+                                    <option value="Growth">Growth</option>
+                                </select>
+                            </div>
+                            <div class="input-group small">
+                                <label>Mood</label>
+                                <select id="journalMood" class="glass-select">
+                                    <option value="🤔 Reflective">🤔 Reflective</option>
+                                    <option value="💡 Inspired">💡 Inspired</option>
+                                    <option value="😟 Anxious">😟 Anxious</option>
+                                    <option value="😊 Content">😊 Content</option>
+                                    <option value="🔥 Motivated">🔥 Motivated</option>
+                                    <option value="😐 Neutral">😐 Neutral</option>
+                                </select>
+                            </div>
+                        </div>
+                        <button id="journalSaveBtn" class="btn-primary btn-secondary mt-auto">
+                            <i class="fa-solid fa-bookmark"></i>
+                            <span>Save Entry</span>
+                        </button>
+                    </div>
+
+                    <div class="glass-panel p-6 scrollable">
+                        <div class="journal-header">
+                            <h3 class="section-title">
+                                <i class="fa-solid fa-book-open" style="color: var(--secondary)"></i> 
+                                Recent Entries
+                            </h3>
+                            <span class="entry-count" id="entryCount">0 entries</span>
+                        </div>
+                        <div id="journalList" class="journal-entries">
+                            <div class="empty-state">
+                                <i class="fa-solid fa-book-open empty-icon"></i>
+                                <p>No entries yet. Start journaling to see your thought archive here.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ═══════ GAMIFICATION VIEW ═══════ -->
+            <div class="tab-pane" id="view-gamification">
+                <header class="header glass-panel">
+                    <div>
+                        <h2 class="view-title">My Wisdom</h2>
+                        <p class="view-subtitle">Track your intellectual journey & unlock achievements.</p>
+                    </div>
+                    <div class="header-badge">
+                        <i class="fa-solid fa-crown"></i>
+                    </div>
+                </header>
+
+                <div class="gamification-grid">
+                    <!-- Level Card -->
+                    <div class="glass-panel p-6 level-card-big">
+                        <div class="level-ring" id="levelRing">
+                            <span class="level-number" id="levelNumber">7</span>
+                        </div>
+                        <h3 class="text-gradient" id="titleLabel">Cognitive Explorer</h3>
+                        <p class="text-muted text-sm">Current Rank</p>
+                        <div class="xp-info">
+                            <div class="xp-bar-big-container">
+                                <div class="xp-bar-big" id="xpBarBig" style="width: 65%"></div>
+                            </div>
+                            <p class="text-muted text-sm"><span id="xpToNext">580</span> XP to next level</p>
+                        </div>
+                    </div>
+
+                    <!-- Quick Stats -->
+                    <div class="stats-cards-row">
+                        <div class="glass-panel p-6 stat-card-mini">
+                            <i class="fa-solid fa-brain stat-icon primary"></i>
+                            <div class="stat-value text-gradient" id="statWisdom">8,420</div>
+                            <div class="stat-label">Wisdom Score</div>
+                        </div>
+                        <div class="glass-panel p-6 stat-card-mini">
+                            <i class="fa-solid fa-fire stat-icon tertiary"></i>
+                            <div class="stat-value" id="statStreak">14</div>
+                            <div class="stat-label">Insight Streak</div>
+                        </div>
+                        <div class="glass-panel p-6 stat-card-mini">
+                            <i class="fa-solid fa-rocket stat-icon secondary"></i>
+                            <div class="stat-value" id="statShifts">3</div>
+                            <div class="stat-label">Paradigm Shifts</div>
+                        </div>
+                    </div>
+
+                    <!-- Achievements -->
+                    <div class="glass-panel p-6 achievements-panel">
+                        <h3 class="section-title">
+                            <i class="fa-solid fa-medal" style="color: var(--accent)"></i> 
+                            Achievements
+                        </h3>
+                        <div id="achievementsList" class="achievements-grid"></div>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast hidden">
+        <i class="fa-solid fa-check-circle"></i>
+        <span id="toastMessage">Action completed!</span>
+    </div>
+
+    <script src="main.js"></script>
+</body>
+</html>
